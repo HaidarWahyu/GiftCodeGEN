@@ -1,0 +1,5 @@
+bin/
+kunci/
+db.properties
+# Hasil tes yang dijalankan ulang. Bukti resmi ada di results/laptop-haidar/
+results/*.txt

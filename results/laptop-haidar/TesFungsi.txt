@@ -1,0 +1,73 @@
+Dijalankan: 2026-12-23T21:16:57
+Java      : 25.0.5.1 (Eclipse Adoptium)
+OS        : Windows 11 10.0 (amd64)
+Prosesor  : Intel(R) Core(TM) Ultra 7 258V
+Thread CPU: 8
+RAM       : 31.5 GB
+Database  : MySQL 5.5.5-10.4.32-MariaDB
+
+=== TES FUNGSI NORMAL ===
+[LULUS] Format kode XXXX-XXXX-XXXX-XXXX
+        harapan: true
+        aktual : true
+[LULUS] Tukar kode game
+        harapan: BERHASIL
+        aktual : BERHASIL
+[LULUS] Kunci game sama dengan saat dibeli
+        harapan: GAME-GZSV-ZVF6-PWLH-HSK5
+        aktual : GAME-GZSV-ZVF6-PWLH-HSK5
+[LULUS] Tukar voucher dengan huruf kecil dan spasi
+        harapan: BERHASIL
+        aktual : BERHASIL
+[LULUS] Nominal voucher
+        harapan: 50000
+        aktual : 50000
+[LULUS] Saldo bertambah setelah voucher ditukar
+        harapan: 50000
+        aktual : 50000
+[LULUS] Kode lama bisa dilihat lagi
+        harapan: FL2R-JFH4-VFWV-F6WF
+        aktual : FL2R-JFH4-VFWV-F6WF
+[LULUS] Struk lama sama persis
+        harapan: ID Struk : edecc6c9-609f-44a2-bd6c-12f0ea880e6e
+Hadiah   : Game Tes
+Harga    : Rp1000
+Waktu    : 2026-12-23 21:16:57
+Sidik    : 7e298040ff9afa7ed6e5ce8db464f2b77a7cf60c97a804844ca532d50287e809
+        aktual : ID Struk : edecc6c9-609f-44a2-bd6c-12f0ea880e6e
+Hadiah   : Game Tes
+Harga    : Rp1000
+Waktu    : 2026-12-23 21:16:57
+Sidik    : 7e298040ff9afa7ed6e5ce8db464f2b77a7cf60c97a804844ca532d50287e809
+[LULUS] Harga di riwayat
+        harapan: Rp1000
+        aktual : Rp1000
+[LULUS] Status game yang sudah ditukar
+        harapan: Sudah ditukar
+        aktual : Sudah ditukar
+[LULUS] Waktu tukar tercatat
+        harapan: true
+        aktual : true
+[LULUS] Status game yang baru dibeli
+        harapan: Belum ditukar
+        aktual : Belum ditukar
+[LULUS] Contoh dari Simulasi tidak masuk riwayat
+        harapan: null
+        aktual : null
+[LULUS] Struk asli diterima
+        harapan: true
+        aktual : true
+[LULUS] Struk tidak memuat kode asli
+        harapan: false
+        aktual : false
+[LULUS] Kunci dari file tetap sama
+        harapan: 3066960e8fa7a0a5f6f18bbd24d5716401f7fbf2936cc8a6daa33e105b0a3134
+        aktual : 3066960e8fa7a0a5f6f18bbd24d5716401f7fbf2936cc8a6daa33e105b0a3134
+[LULUS] Kunci publik dari file cocok
+        harapan: true
+        aktual : true
+[LULUS] Folder kunci versi lama tetap bisa dipakai
+        harapan: 3066960e8fa7a0a5f6f18bbd24d5716401f7fbf2936cc8a6daa33e105b0a3134
+        aktual : 3066960e8fa7a0a5f6f18bbd24d5716401f7fbf2936cc8a6daa33e105b0a3134
+
+Lulus: 18, Gagal: 0

@@ -1,0 +1,50 @@
+Contoh ini keluaran asli aplikasi, dibuat dengan kunci sekali pakai khusus contoh.
+Kode dan kunci game di sini tidak berlaku di mana pun.
+
+CONTOH 1 - BELI
+
+Input : Stardew Valley - Rp115999
+
+Output untuk pembeli
+Kode  : A5S7-Y9KA-XTWV-VMHN
+
+ID Struk : 82454e6f-e176-4546-8a9e-92f7af20ce15
+Hadiah   : Stardew Valley
+Harga    : Rp115999
+Waktu    : 2026-12-23 13:19:00
+Sidik    : 60bd0ca7cf5d4d8686fe40593deb6208f022296510ba5b1ca4721e6f0dfdafb3
+Tanda tangan: USI1gAQnCm8AH6QrggwgpS2mv/iluX+jZ3wZxb8+DdYa0yaRZmh9nP9oi5XuV1e5Cx86abpW6+L2a6GKtvShCQ==
+
+Yang tersimpan di database
+sidik_kode        : 60bd0ca7cf5d4d8686fe40593deb6208f022296510ba5b1ca4721e6f0dfdafb3
+nonce             : ac6257d8025dc505f8f54b3d
+hadiah_terenkripsi: 8082e464bff93b1367c4fcbd591569cc656e7dc5ade17def36006ae3600e854fa74c53aa0ede69839e5d6cf34708dc268d32a26b0859d004c89a932bfe31a2f5fab2be
+nonce_kode        : 64c336853d593d723f5eaf1a
+kode_terenkripsi  : 17dc41ca3dddb5a82cb88fd09343341a9d0d21ad144d557d3892aed55339de3f6a81fa
+status            : BELUM_DIPAKAI
+
+Kunci publik untuk memeriksa struk ini (Ed25519, X.509 Base64)
+MCowBQYDK2VwAyEAwG63ROQ8Qo06GkTjWzbTGid9yqLknto3sCkQGZiB6KE=
+
+
+CONTOH 2 - TUKAR
+
+Input : a5s7-y9ka-xtwv-vmhn
+Output: Kode berhasil ditukar.
+Game: Stardew Valley
+Kunci aktivasi: GAME-PT5K-V8LT-S7WC-KBTY
+
+
+CONTOH 3 - DITOLAK
+
+Input : A5S7-Y9KA-XTWV-VMHN (dipakai lagi)
+Output: Kode ini sudah pernah dipakai.
+
+Input : QKC2-6BFZ-XPKQ-QH8A (kode tebakan)
+Output: Kode tidak ditemukan.
+
+Input : WT6A-LJ4P-ZFR8-T7EJ (hadiah terenkripsi diubah 1 bit di database)
+Output: Data hadiah tidak lolos pemeriksaan AES-GCM, penukaran dibatalkan.
+
+Input : struk di atas dengan harga diubah menjadi Rp1000
+Output: tanda tangan PALSU

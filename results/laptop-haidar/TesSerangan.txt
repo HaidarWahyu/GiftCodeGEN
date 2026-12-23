@@ -1,0 +1,56 @@
+Dijalankan: 2026-12-23T21:16:57
+Java      : 25.0.5.1 (Eclipse Adoptium)
+OS        : Windows 11 10.0 (amd64)
+Prosesor  : Intel(R) Core(TM) Ultra 7 258V
+Thread CPU: 8
+RAM       : 31.5 GB
+Database  : MySQL 5.5.5-10.4.32-MariaDB
+
+=== TES SERANGAN ===
+[LULUS] Kode tebakan
+        harapan: KODE_SALAH
+        aktual : KODE_SALAH
+[LULUS] Percobaan SQL injection
+        harapan: KODE_SALAH
+        aktual : KODE_SALAH
+[LULUS] Kode dipakai dua kali
+        harapan: SUDAH_DIPAKAI
+        aktual : SUDAH_DIPAKAI
+[LULUS] Kode kedaluwarsa
+        harapan: KEDALUWARSA
+        aktual : KEDALUWARSA
+[LULUS] Tanggal kedaluwarsa diperpanjang lewat database
+        harapan: DATA_DIUBAH
+        aktual : DATA_DIUBAH
+[LULUS] Hadiah terenkripsi diubah 1 bit
+        harapan: DATA_DIUBAH
+        aktual : DATA_DIUBAH
+[LULUS] Hadiah ditukar dengan baris lain
+        harapan: DATA_DIUBAH
+        aktual : DATA_DIUBAH
+[LULUS] Hadiah dan nonce dipindah ke baris lain ditolak
+        harapan: true
+        aktual : true
+[LULUS] Kode terenkripsi dipindah ke baris lain ditolak
+        harapan: true
+        aktual : true
+[LULUS] Dekripsi dengan kunci AES yang salah ditolak
+        harapan: true
+        aktual : true
+[LULUS] Kode di riwayat dibuka dengan kunci yang salah ditolak
+        harapan: true
+        aktual : true
+[LULUS] Tukar dengan kunci HMAC yang salah
+        harapan: KODE_SALAH
+        aktual : KODE_SALAH
+[LULUS] Harga di struk diubah
+        harapan: false
+        aktual : false
+[LULUS] Struk diperiksa dengan kunci publik lain
+        harapan: false
+        aktual : false
+[LULUS] Tanda tangan asal-asalan
+        harapan: false
+        aktual : false
+
+Lulus: 15, Gagal: 0

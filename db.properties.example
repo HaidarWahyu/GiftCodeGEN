@@ -1,0 +1,6 @@
+# Salin file ini menjadi db.properties jika MySQL kamu tidak memakai root tanpa password.
+# db.properties sudah ada di .gitignore, jadi password tidak ikut ke GitHub.
+host=localhost
+port=3306
+user=root
+password=

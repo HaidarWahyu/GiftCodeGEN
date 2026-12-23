@@ -1,0 +1,10 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        { "type": "java", "name": "App", "request": "launch", "mainClass": "App", "cwd": "${workspaceFolder}" },
+        { "type": "java", "name": "TesSemua", "request": "launch", "mainClass": "TesSemua", "cwd": "${workspaceFolder}" },
+        { "type": "java", "name": "TesFungsi", "request": "launch", "mainClass": "TesFungsi", "cwd": "${workspaceFolder}" },
+        { "type": "java", "name": "TesSerangan", "request": "launch", "mainClass": "TesSerangan", "cwd": "${workspaceFolder}" },
+        { "type": "java", "name": "TesKecepatan", "request": "launch", "mainClass": "TesKecepatan", "cwd": "${workspaceFolder}" }
+    ]
+}
