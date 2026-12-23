@@ -163,6 +163,8 @@ The `kunci/` (keys) folder is created automatically when the application is firs
 
 The real game names and prices follow regular Steam Indonesia prices in December 2026, according to [Lapakgaming](https://www.lapakgaming.com/blog/id-id/others-daftar-game-steam-winter-sale-harga-mulai-dari-9-ribuan/) and [Katadata](https://katadata.co.id/lifestyle/varia/6b24b7dea9796/35-game-diskon-steam-winter-sale-2026-terbaik-mulai-rp10-ribuan) (SteamDB data).
 
-## AI Assistance Disclosure
+## Contributions and AI Assistance Disclosure
 
-In accordance with the course's academic integrity policy (RTM Section 11), I disclose that this project was developed with the assistance of Claude, an AI assistant by Anthropic, which generated the design, source code, automated tests, diagrams, and draft documentation under my direction. I defined the topic, the features, and the programming language and style, and I ran the application and the full test suite on my own computer. The reports in `results/laptop-haidar/` are the unedited output of that test run. I take responsibility for the submitted work.
+This project is based on my own idea: a game store where gift codes are bought and redeemed securely. I chose the topic and the platform (Java Swing), decided on features such as the purchase and redemption history and the real game catalogue, and limited the scope to cryptography. I also ran the application and the full test suite on my own computer, and the reports in `results/laptop-haidar/` are the unedited output of that test run.
+
+In accordance with the course's academic integrity policy (RTM Section 11), I disclose that a generative AI assistant was used to produce the design, source code, automated tests, diagrams, and draft documentation under my direction. I take responsibility for the submitted work.
