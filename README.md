@@ -1,166 +1,168 @@
-# Toko Kode Hadiah
+# Gift Code Store (Toko Kode Hadiah)
 
-Aplikasi demo untuk membeli dan menukar kode hadiah (kunci game dan voucher saldo) dengan perlindungan kriptografi.
+A demo application for buying and redeeming gift codes (game keys and balance vouchers) protected by cryptography.
 
 | | |
 |---|---|
-| **Nama** | Haidar Wahyu Yasari |
-| **NIM** | F1D02410114 |
-| **Repo** | https://github.com/HaidarWahyu/GiftCodeGEN |
-| **Mata kuliah** | Kriptografi dan Keamanan Informasi (MKL1304132), Teknik Informatika, Universitas Mataram |
+| **Name** | Haidar Wahyu Yasari |
+| **Student ID (NIM)** | F1D02410114 |
+| **Repository** | https://github.com/HaidarWahyu/GiftCodeGEN |
+| **Course** | Cryptography and Information Security (MKL1304132), Informatics Engineering, University of Mataram |
 
-Ini simulasi untuk tugas kuliah, bukan toko resmi, dan tidak terhubung dengan Steam atau penerbit game. Tidak ada pembayaran sungguhan dan semua kunci aktivasi hanya contoh.
+This is a simulation for a course assignment. It is not an official store and is not connected to Steam or any game publisher. No real payments are made, and all activation keys are samples.
 
-## Tujuan
+The application's interface, class names, and code comments are in Indonesian. This README gives the English meaning of each label where it is needed.
 
-Kode hadiah bernilai seperti uang: siapa pun yang tahu kodenya bisa memakainya. Proyek ini menunjukkan cara:
+## Purpose
 
-1. menjaga kode tetap rahasia walaupun isi database bocor;
-2. mendeteksi data hadiah yang diubah langsung di database;
-3. memastikan satu kode hanya bisa ditukar sekali;
-4. membuktikan keaslian struk pembelian.
+A gift code is worth money: anyone who knows the code can use it. This project shows how to:
 
-## Fitur
+1. keep codes secret even if the database contents leak;
+2. detect reward data that was changed directly in the database;
+3. make sure each code can be redeemed only once;
+4. prove that a purchase receipt is authentic.
 
-| Tab | Kegunaan |
+## Features
+
+| Tab | What it does |
 |---|---|
-| **Toko** | Pilih game atau voucher, lalu dapat kode dan struk bertanda tangan. |
-| **Tukar** | Masukkan kode untuk mendapat kunci game atau saldo. |
-| **Riwayat** | Lihat semua pembelian, status, struk, dan kode lama. |
-| **Simulasi** | Lihat hasil setiap langkah kriptografi dan coba empat serangan. |
+| **Toko** (Store) | Choose a game or voucher and receive a code and a signed receipt. |
+| **Tukar** (Redeem) | Enter a code to receive a game key or balance. |
+| **Riwayat** (History) | View all purchases, their status, receipts, and past codes. |
+| **Simulasi** (Simulation) | See the result of each cryptographic step and try four attacks. |
 
-## Algoritma
+## Algorithms
 
-| Kebutuhan | Mekanisme | Parameter |
+| Need | Mechanism | Parameters |
 |---|---|---|
-| Kode tidak bisa ditebak | `SecureRandom` | 16 karakter dari 32 pilihan = 80 bit |
-| Mencari kode tanpa menyimpan teks aslinya | HMAC-SHA256 | kunci 256 bit |
-| Merahasiakan hadiah dan kode, serta mendeteksi perubahan | AES-256-GCM | nonce acak 96 bit, tag 128 bit, data tambahan (AAD) |
-| Membuktikan keaslian struk | Ed25519 | pasangan kunci privat dan publik |
+| Codes cannot be guessed | `SecureRandom` | 16 characters from a set of 32 = 80 bits |
+| Look up a code without storing its plaintext | HMAC-SHA256 | 256-bit key |
+| Keep rewards and codes secret, and detect changes | AES-256-GCM | random 96-bit nonce, 128-bit tag, additional authenticated data (AAD) |
+| Prove that a receipt is authentic | Ed25519 | private and public key pair |
 
-Semuanya memakai library kriptografi bawaan Java. Alasan pemilihan, model ancaman, dan pengelolaan kunci dijelaskan di [docs/desain.md](docs/desain.md).
+All of them use Java's built-in cryptography library. The design choices, threat model, and key management are explained in [docs/desain.md](docs/desain.md) (in Indonesian).
 
-## Arsitektur
+## Architecture
 
-![Diagram arsitektur](docs/gambar/arsitektur.png)
+![Architecture diagram](docs/gambar/arsitektur.png)
 
-| Bagian | Class |
+| Part | Classes |
 |---|---|
-| Tampilan | `App`, `MainFrame`, `PanelToko`, `PanelTukar`, `PanelRiwayat`, `PanelSimulasi` |
-| Alur beli dan tukar | `LayananKode` |
-| Kriptografi | `PembuatKode`, `KriptoHelper`, `TandaTanganStruk`, `KunciRahasia` |
+| User interface | `App`, `MainFrame`, `PanelToko`, `PanelTukar`, `PanelRiwayat`, `PanelSimulasi` |
+| Purchase and redemption flow | `LayananKode` |
+| Cryptography | `PembuatKode`, `KriptoHelper`, `TandaTanganStruk`, `KunciRahasia` |
 | Database | `DatabaseHelper`, `KodeDAO` |
 | Data | `Hadiah` (abstract), `KunciGame`, `SaldoVoucher`, `KodeHadiah`, `Struk`, `Riwayat` |
 
 ```
-src/        kode aplikasi
-tests/      tes fungsi, serangan, dan kecepatan
-results/    bukti hasil tes
-docs/       desain, diagram, dan gambar aplikasi
-examples/   contoh input dan output
-database/   skema tabel
-lib/        driver MySQL
+src/        application code
+tests/      functional, attack, and speed tests
+results/    evidence of test results
+docs/       design notes, diagram, and screenshots
+examples/   sample input and output
+database/   table schema
+lib/        MySQL driver
 ```
 
-## Prasyarat
+## Requirements
 
-- JDK 17 atau lebih baru
-- MySQL 8 atau MariaDB, misalnya dari XAMPP
-- VS Code dengan Extension Pack for Java (tidak wajib)
+- JDK 17 or later
+- MySQL 8 or MariaDB, for example from XAMPP
+- VS Code with the Extension Pack for Java (optional)
 
-Daftar versi ada di [DEPENDENCIES.md](DEPENDENCIES.md).
+Versions are listed in [DEPENDENCIES.md](DEPENDENCIES.md).
 
-## Instalasi dan konfigurasi
+## Installation and configuration
 
-1. Unduh atau clone repo ini: `git clone https://github.com/HaidarWahyu/GiftCodeGEN.git`
-2. Nyalakan MySQL. Database dan tabel dibuat otomatis saat aplikasi pertama kali dibuka.
-3. Tanpa pengaturan tambahan, aplikasi memakai `root` tanpa password di `localhost:3306` (bawaan XAMPP). Kalau berbeda, salin `db.properties.example` menjadi `db.properties`, lalu isi.
+1. Download or clone this repository: `git clone https://github.com/HaidarWahyu/GiftCodeGEN.git`
+2. Start MySQL. The database and tables are created automatically when the application is first opened.
+3. By default, the application connects as `root` with no password at `localhost:3306` (the XAMPP default). If your setup is different, copy `db.properties.example` to `db.properties` and fill it in.
 
-## Menjalankan aplikasi
+## Running the application
 
-**Dengan VS Code:** buka folder proyek ini langsung, buka `src/App.java`, lalu klik **Run**.
+**With VS Code:** open this project folder directly, open `src/App.java`, then click **Run**.
 
-**Dengan terminal,** dari folder proyek:
+**With a terminal,** from the project folder:
 
 ```
 javac -encoding UTF-8 -cp "lib/*" -d bin src/*.java tests/*.java
 java -cp "bin;lib/*" App
 ```
 
-Di Linux atau macOS, ganti `bin;lib/*` menjadi `bin:lib/*`.
+On Linux or macOS, replace `bin;lib/*` with `bin:lib/*`.
 
-## Panduan pemakaian
+## User guide
 
-**1. Beli.** Di tab Toko, pilih barang lalu klik **Beli (simulasi)**. Kode dan struk muncul di kanan. Klik **Salin kode**.
+**1. Buy.** In the Toko tab, select an item and click **Beli (simulasi)** (Buy). The code and receipt appear on the right. Click **Salin kode** (Copy code).
 
-![Tab Toko](docs/gambar/tab-toko.png)
+![Toko (Store) tab](docs/gambar/tab-toko.png)
 
-**2. Tukar.** Di tab Tukar, tempel kode lalu klik **Tukar**. Huruf kecil, spasi, dan tanda hubung tidak berpengaruh. Kode berlaku 30 hari dan hanya bisa dipakai sekali.
+**2. Redeem.** In the Tukar tab, paste the code and click **Tukar** (Redeem). Lowercase letters, spaces, and hyphens make no difference. A code is valid for 30 days and can be used only once.
 
-![Tab Tukar](docs/gambar/tab-tukar.png)
+![Tukar (Redeem) tab](docs/gambar/tab-tukar.png)
 
-**3. Lihat riwayat.** Di tab Riwayat, pilih satu baris untuk melihat detailnya. Klik **Tampilkan kode** untuk membuka kode. Isi hadiah baru terlihat setelah kode ditukar.
+**3. View the history.** In the Riwayat tab, select a row to see its details. Click **Tampilkan kode** (Show code) to reveal the code. The reward is shown only after the code has been redeemed.
 
-![Tab Riwayat](docs/gambar/tab-riwayat.png)
+![Riwayat (History) tab](docs/gambar/tab-riwayat.png)
 
-Baris seperti "Petualangan Lombok" di gambar berasal dari pembelian dengan versi awal aplikasi, sebelum daftar game diganti.
+Rows such as "Petualangan Lombok" in the screenshot come from purchases made with an early version of the application, before the game list was replaced.
 
-**4. Coba simulasi.** Klik **Buat kode contoh** untuk melihat setiap langkah kriptografi, lalu klik salah satu tombol serangan. Contoh dari tab ini tidak masuk ke Riwayat.
+**4. Try the simulation.** Click **Buat kode contoh** (Create sample code) to see each cryptographic step, then click one of the attack buttons. Samples from this tab do not appear in Riwayat.
 
-![Tab Simulasi](docs/gambar/tab-simulasi.png)
+![Simulasi (Simulation) tab](docs/gambar/tab-simulasi.png)
 
-Contoh input dan output ada di [examples/contoh-input-output.txt](examples/contoh-input-output.txt).
+Sample input and output are in [examples/contoh-input-output.txt](examples/contoh-input-output.txt).
 
-## Pengujian
+## Testing
 
-Buka `tests/TesSemua.java` lalu klik **Run**, atau dari terminal setelah kompilasi:
+Open `tests/TesSemua.java` and click **Run**, or use a terminal after compiling:
 
 ```
 java -cp "bin;lib/*" TesSemua
 ```
 
-Data tes dibuat oleh program tes sendiri di database terpisah, `db_kode_hadiah_tes`. Hasil baru ditulis ke `results/`, dan gabungannya ada di `results/HasilLengkap.txt`.
+The test program creates its own test data in a separate database, `db_kode_hadiah_tes`. New results are written to `results/`, with everything combined in `results/HasilLengkap.txt`.
 
-### Hasil
+### Results
 
-Dijalankan pada 23 Desember 2026 di Windows 11, Intel Core Ultra 7 258V, RAM 31,5 GB, Java 25.0.5.1, dan MariaDB 10.4.32.
+Run on 23 December 2026 on Windows 11 with an Intel Core Ultra 7 258V, 31.5 GB of RAM, Java 25.0.5.1, and MariaDB 10.4.32.
 
-| Tes | Isi | Hasil |
+| Test | Covers | Result |
 |---|---|---|
-| `TesFungsi` | beli, tukar, saldo, riwayat, struk, dan file kunci | 18 dari 18 lulus |
-| `TesSerangan` | kode salah, pemakaian ulang, data diubah, kunci salah, struk palsu | 15 dari 15 lulus |
+| `TesFungsi` (functional) | purchase, redemption, balance, history, receipts, and key files | 18 of 18 passed |
+| `TesSerangan` (attacks) | wrong codes, code reuse, modified data, wrong keys, forged receipts | 15 of 15 passed |
 
-Median waktu dari 200 pengukuran, dalam mikrodetik:
+Median time over 200 measurements, in microseconds:
 
-| Operasi | 64 B | 1 KB | 16 KB | 256 KB | 1 MB |
+| Operation | 64 B | 1 KB | 16 KB | 256 KB | 1 MB |
 |---|---:|---:|---:|---:|---:|
-| HMAC-SHA256 | 0,6 | 0,8 | 4,5 | 60,9 | 249,5 |
-| AES-GCM enkripsi | 1,7 | 1,7 | 4,3 | 75,1 | 175,2 |
-| AES-GCM dekripsi | 1,2 | 1,4 | 3,6 | 41,0 | 169,9 |
-| Ed25519 tanda tangan | 366,8 | 368,2 | 377,4 | 504,3 | 1097,5 |
-| Ed25519 pemeriksaan | 398,5 | 383,0 | 385,0 | 491,7 | 783,9 |
+| HMAC-SHA256 | 0.6 | 0.8 | 4.5 | 60.9 | 249.5 |
+| AES-GCM encryption | 1.7 | 1.7 | 4.3 | 75.1 | 175.2 |
+| AES-GCM decryption | 1.2 | 1.4 | 3.6 | 41.0 | 169.9 |
+| Ed25519 signing | 366.8 | 368.2 | 377.4 | 504.3 | 1097.5 |
+| Ed25519 verification | 398.5 | 383.0 | 385.0 | 491.7 | 783.9 |
 
-Termasuk database, satu pembelian butuh 3,26 ms dan satu penukaran 2,43 ms (median).
+Including the database, one purchase takes 3.26 ms and one redemption takes 2.43 ms (median).
 
-Laporan aslinya ada di [results/laptop-haidar](results/laptop-haidar). Angka kecepatan akan berbeda di komputer lain.
+The original reports are in [results/laptop-haidar](results/laptop-haidar). Timings will differ on other computers.
 
-## Pengelolaan kunci
+## Key management
 
-Folder `kunci/` dibuat otomatis saat aplikasi pertama kali dibuka dan sudah masuk `.gitignore`. Jangan diunggah atau dibagikan. Kalau folder ini hilang, kode yang sudah dibeli tidak bisa ditukar lagi.
+The `kunci/` (keys) folder is created automatically when the application is first opened and is listed in `.gitignore`. Do not upload or share it. If this folder is lost, codes that were already bought can no longer be redeemed.
 
-## Batasan
+## Limitations
 
-- Kunci disimpan sebagai file biasa di laptop yang sama. Orang yang menguasai laptop itu bisa membacanya.
-- Database ditambah folder `kunci/` cukup untuk membuka semua kode.
-- Kolom `status` tidak dilindungi kriptografi. Penyerang yang bisa menulis ke database bisa mengembalikan status kode menjadi `BELUM_DIPAKAI`, lalu memakainya lagi.
-- Nama hadiah, tanggal kedaluwarsa, status, dan isi struk tidak dienkripsi. Yang dirahasiakan hanya kode dan isi hadiah.
-- Tidak ada login, jadi siapa pun yang membuka aplikasi bisa melihat riwayat.
-- Tidak ada batas jumlah percobaan kode. Perlindungannya hanya dari panjang kode, 80 bit acak.
+- Keys are stored as ordinary files on the same laptop. Anyone who controls the laptop can read them.
+- The database together with the `kunci/` folder is enough to reveal every code.
+- The `status` column is not cryptographically protected. An attacker who can write to the database can set a code's status back to `BELUM_DIPAKAI` (unused) and use it again.
+- Reward names, expiry dates, statuses, and receipt contents are not encrypted. Only the codes and the reward contents are kept secret.
+- There is no login, so anyone who opens the application can view the history.
+- The number of code attempts is not limited. The only protection is the length of the code, 80 random bits.
 
-## Sumber harga
+## Price sources
 
-Nama game asli dan harganya mengikuti harga normal Steam Indonesia pada Desember 2026, menurut [Lapakgaming](https://www.lapakgaming.com/blog/id-id/others-daftar-game-steam-winter-sale-harga-mulai-dari-9-ribuan/) dan [Katadata](https://katadata.co.id/lifestyle/varia/6b24b7dea9796/35-game-diskon-steam-winter-sale-2026-terbaik-mulai-rp10-ribuan) (data SteamDB).
+The real game names and prices follow regular Steam Indonesia prices in December 2026, according to [Lapakgaming](https://www.lapakgaming.com/blog/id-id/others-daftar-game-steam-winter-sale-harga-mulai-dari-9-ribuan/) and [Katadata](https://katadata.co.id/lifestyle/varia/6b24b7dea9796/35-game-diskon-steam-winter-sale-2026-terbaik-mulai-rp10-ribuan) (SteamDB data).
 
-## Penggunaan AI
+## AI Assistance Disclosure
 
-Proyek ini dibuat dengan bantuan Claude (Anthropic). Claude menulis rancangan, kode, tes, diagram, dan dokumentasi berdasarkan ide dan arahan Haidar. Haidar menentukan topik, fitur, bahasa, dan gaya kodenya, serta menjalankan pengujian di laptopnya sendiri.
+In accordance with the course's academic integrity policy (RTM Section 11), I disclose that this project was developed with the assistance of Claude, an AI assistant by Anthropic, which generated the design, source code, automated tests, diagrams, and draft documentation under my direction. I defined the topic, the features, and the programming language and style, and I ran the application and the full test suite on my own computer. The reports in `results/laptop-haidar/` are the unedited output of that test run. I take responsibility for the submitted work.
