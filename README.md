@@ -62,6 +62,7 @@ docs/       design notes, diagram, and screenshots
 examples/   sample input and output
 database/   table schema
 lib/        MySQL driver
+paper/      conference paper (PDF)
 ```
 
 ## Requirements
@@ -145,6 +146,10 @@ Median time over 200 measurements, in microseconds:
 Including the database, one purchase takes 3.26 ms and one redemption takes 2.43 ms (median).
 
 The original reports are in [results/laptop-haidar](results/laptop-haidar). Timings will differ on other computers.
+
+## Paper
+
+The design, tests, and results are discussed in the four-page conference paper, [Design and Security Evaluation of a Gift Code System](paper/FinalProject_F1D02410114.pdf). It describes the code and results at commit `c8daf2b`.
 
 ## Key management
 
